@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "Leonardo Account Loader",
+  "version": "1.0.0",
+  "description": "Load saved Leonardo account cookies/storage and open app.leonardo.ai.",
+  "permissions": [
+    "cookies",
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://app.leonardo.ai/*",
+    "https://*.leonardo.ai/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://app.leonardo.ai/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Leonardo Account Loader"
+  }
+}
